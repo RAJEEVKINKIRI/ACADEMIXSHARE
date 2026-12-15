@@ -8,7 +8,7 @@ const SUPABASE_URL = "https://tmxnogpmzlwgmbyuodqi.supabase.co";
 
 // Get your Publishable Key from:
 // Supabase Dashboard → Project Settings → API Keys
-const SUPABASE_ANON_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+const SUPABASE_ANON_KEY = "sb_publishable_4LTkHvzzkmmSFFrg7zKp_g_i6FcdCcp";
 
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
 const BUCKET = "study-materials";
