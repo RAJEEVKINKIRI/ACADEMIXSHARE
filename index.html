@@ -1,131 +1,799 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101b32">
+  <meta name="description" content="AcademixShare - Knowledge, Shared. A collaborative academic resource library for students.">
+
   <title>AcademixShare — Knowledge, Shared</title>
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+
+  <!-- Website CSS -->
   <link rel="stylesheet" href="styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Supabase Library -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Website JavaScript -->
+  <script defer src="app.js"></script>
 </head>
+
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+
+  <!-- Background Effects -->
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <!-- HEADER -->
   <header class="topbar">
+
     <a class="brand" href="#" aria-label="AcademixShare home">
+
       <span class="brand-mark">A<span>+</span></span>
-      <span class="brand-name">academix<span>share</span><small>KNOWLEDGE, SHARED.</small></span>
+
+      <span class="brand-name">
+        academix<span>share</span>
+        <small>KNOWLEDGE, SHARED.</small>
+      </span>
+
     </a>
+
     <div class="top-actions">
-      <span class="secure-note"><i></i> Student learning space</span>
-      <button id="signOutBtn" class="button button-ghost hidden">Sign out</button>
+
+      <span class="secure-note">
+        <i></i> Student learning space
+      </span>
+
+      <button
+        id="signOutBtn"
+        class="button button-ghost hidden"
+        type="button">
+        Sign out
+      </button>
+
     </div>
+
   </header>
 
+
   <main>
+
+    <!-- AUTHENTICATION SECTION -->
     <section id="authView" class="auth-layout">
+
+      <!-- LEFT HERO SECTION -->
       <div class="hero-copy">
-        <div class="eyebrow"><span></span> ONE CAMPUS. MANY MINDS.</div>
-        <h1>Good notes.<br><em>Better together.</em></h1>
-        <p class="hero-description">A shared academic library for every department, semester and study group. Find what you need. Share what you know.</p>
+
+        <div class="eyebrow">
+          <span></span> ONE CAMPUS. MANY MINDS.
+        </div>
+
+        <h1>
+          Good notes.<br>
+          <em>Better together.</em>
+        </h1>
+
+        <p class="hero-description">
+          A shared academic library for every department,
+          semester and study group. Find what you need.
+          Share what you know.
+        </p>
+
         <div class="hero-points">
-          <div><span class="point-icon">↗</span><span><b>Discover resources</b><small>Search notes, records and assignments.</small></span></div>
-          <div><span class="point-icon">＋</span><span><b>Contribute freely</b><small>Upload useful material for your peers.</small></span></div>
-          <div><span class="point-icon">⌁</span><span><b>Built for every branch</b><small>Organise by department and semester.</small></span></div>
+
+          <div>
+            <span class="point-icon">↗</span>
+            <span>
+              <b>Discover resources</b>
+              <small>Search notes, records and assignments.</small>
+            </span>
+          </div>
+
+          <div>
+            <span class="point-icon">＋</span>
+            <span>
+              <b>Contribute freely</b>
+              <small>Upload useful material for your peers.</small>
+            </span>
+          </div>
+
+          <div>
+            <span class="point-icon">⌁</span>
+            <span>
+              <b>Built for every branch</b>
+              <small>Organise by department and semester.</small>
+            </span>
+          </div>
+
         </div>
-        <div class="hero-foot">LEARN • CONTRIBUTE • GROW</div>
+
+        <div class="hero-foot">
+          LEARN • CONTRIBUTE • GROW
+        </div>
+
       </div>
 
+
+      <!-- AUTH CARD -->
       <section class="auth-card">
-        <div class="card-topline"><span class="mini-logo">A+</span><span class="card-kicker">YOUR ACADEMIC COMMUNITY</span></div>
-        <div id="authTabs" class="auth-tabs">
-          <button class="tab active" data-mode="login">Sign in</button>
-          <button class="tab" data-mode="signup">Create account</button>
+
+        <div class="card-topline">
+
+          <span class="mini-logo">A+</span>
+
+          <span class="card-kicker">
+            YOUR ACADEMIC COMMUNITY
+          </span>
+
         </div>
-        <div id="authMessage" class="notice hidden" role="status"></div>
+
+
+        <!-- AUTH TABS -->
+        <div id="authTabs" class="auth-tabs">
+
+          <button
+            class="tab active"
+            data-mode="login"
+            type="button">
+            Sign in
+          </button>
+
+          <button
+            class="tab"
+            data-mode="signup"
+            type="button">
+            Create account
+          </button>
+
+        </div>
+
+
+        <!-- AUTH MESSAGE -->
+        <div
+          id="authMessage"
+          class="notice hidden"
+          role="status"
+          aria-live="polite">
+        </div>
+
+
+        <!-- LOGIN FORM -->
         <form id="loginForm" class="auth-form">
-          <label>Email address</label><input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
-          <label>Password</label><input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
-          <button class="button button-primary full" type="submit">Sign in <span>→</span></button>
-          <button id="forgotBtn" class="text-button" type="button">Forgot your password?</button>
+
+          <label for="loginEmail">Email address</label>
+
+          <input
+            id="loginEmail"
+            type="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required>
+
+          <label for="loginPassword">Password</label>
+
+          <input
+            id="loginPassword"
+            type="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required>
+
+          <button
+            class="button button-primary full"
+            type="submit">
+            Sign in <span>→</span>
+          </button>
+
+          <button
+            id="forgotBtn"
+            class="text-button"
+            type="button">
+            Forgot your password?
+          </button>
+
         </form>
+
+
+        <!-- SIGNUP FORM -->
         <form id="signupForm" class="auth-form hidden">
-          <label>Your name</label><input id="signupName" type="text" placeholder="Full name" autocomplete="name" required>
-          <label>Email address <span class="field-hint">This will be your user ID</span></label><input id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
-          <label>Create password</label><input id="signupPassword" type="password" minlength="8" placeholder="At least 8 characters" autocomplete="new-password" required>
-          <button class="button button-primary full" type="submit">Create account <span>→</span></button>
-          <p class="fine-print">A verification email may be sent before your first sign in.</p>
+
+          <label for="signupName">Your name</label>
+
+          <input
+            id="signupName"
+            type="text"
+            placeholder="Full name"
+            autocomplete="name"
+            maxlength="80"
+            required>
+
+          <label for="signupEmail">
+            Email address
+            <span class="field-hint">
+              This will be your user ID
+            </span>
+          </label>
+
+          <input
+            id="signupEmail"
+            type="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required>
+
+          <label for="signupPassword">Create password</label>
+
+          <input
+            id="signupPassword"
+            type="password"
+            minlength="8"
+            placeholder="At least 8 characters"
+            autocomplete="new-password"
+            required>
+
+          <button
+            class="button button-primary full"
+            type="submit">
+            Create account <span>→</span>
+          </button>
+
+          <p class="fine-print">
+            A verification email may be sent before your first sign in.
+          </p>
+
         </form>
+
+
+        <!-- FORGOT PASSWORD -->
         <form id="forgotForm" class="auth-form hidden">
-          <button class="back-link" type="button" data-back>← Back to sign in</button>
+
+          <button
+            class="back-link"
+            type="button"
+            data-back>
+            ← Back to sign in
+          </button>
+
           <h2>Reset password</h2>
-          <p class="form-help">Enter your registered email. We’ll send a one-time code to verify it’s you.</p>
-          <label>Email address</label><input id="forgotEmail" type="email" placeholder="you@example.com" required>
-          <button class="button button-primary full" type="submit">Send reset code <span>→</span></button>
+
+          <p class="form-help">
+            Enter your registered email.
+            We'll send a recovery email.
+          </p>
+
+          <label for="forgotEmail">Email address</label>
+
+          <input
+            id="forgotEmail"
+            type="email"
+            placeholder="you@example.com"
+            required>
+
+          <button
+            class="button button-primary full"
+            type="submit">
+            Send recovery email <span>→</span>
+          </button>
+
         </form>
+
+
+        <!-- RESET PASSWORD -->
         <form id="resetForm" class="auth-form hidden">
-          <button class="back-link" type="button" data-back>← Back</button>
+
+          <button
+            class="back-link"
+            type="button"
+            data-back>
+            ← Back to sign in
+          </button>
+
           <h2>Choose a new password</h2>
-          <p class="form-help">Enter the 6-digit code sent to your email, then create a new password.</p>
-          <label>One-time code</label><input id="resetOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" required>
-          <label>New password</label><input id="newPassword" type="password" minlength="8" placeholder="At least 8 characters" required>
-          <button class="button button-primary full" type="submit">Update password <span>→</span></button>
+
+          <p class="form-help">
+            Open the recovery link from your email,
+            then enter a new password here.
+          </p>
+
+          <label for="newPassword">New password</label>
+
+          <input
+            id="newPassword"
+            type="password"
+            minlength="8"
+            placeholder="At least 8 characters"
+            required>
+
+          <button
+            class="button button-primary full"
+            type="submit">
+            Update password <span>→</span>
+          </button>
+
         </form>
-        <p class="auth-legal">By continuing, you agree to use this space responsibly and respect the work of others.</p>
+
+
+        <p class="auth-legal">
+          By continuing, you agree to use this space responsibly
+          and respect the work of others.
+        </p>
+
       </section>
+
     </section>
 
+
+
+    <!-- MAIN APPLICATION -->
     <section id="appView" class="app-view hidden">
+
+
+      <!-- WELCOME SECTION -->
       <div class="welcome-row">
-        <div><div class="eyebrow"><span></span> THE ACADEMIC RESOURCE HUB</div><h1>Your learning<br><em>starts here.</em></h1><p id="welcomeText">Welcome to your shared library.</p></div>
-        <div class="welcome-stamp"><span>✳</span><b>SHARE<br>KNOWLEDGE</b><small>MAKE IT COUNT</small></div>
-      </div>
-      <div class="stats-row">
-        <div class="stat-card"><span class="stat-icon">▤</span><div><strong id="totalCount">—</strong><small>Resources shared</small></div></div>
-        <div class="stat-card"><span class="stat-icon">⌕</span><div><strong>All branches</strong><small>One connected library</small></div></div>
-        <div class="stat-card"><span class="stat-icon">↟</span><div><strong>Peer powered</strong><small>Learn from each other</small></div></div>
+
+        <div>
+
+          <div class="eyebrow">
+            <span></span> THE ACADEMIC RESOURCE HUB
+          </div>
+
+          <h1>
+            Your learning<br>
+            <em>starts here.</em>
+          </h1>
+
+          <p id="welcomeText">
+            Welcome to your shared library.
+          </p>
+
+        </div>
+
+        <div class="welcome-stamp">
+
+          <span>✳</span>
+
+          <b>
+            SHARE<br>
+            KNOWLEDGE
+          </b>
+
+          <small>MAKE IT COUNT</small>
+
+        </div>
+
       </div>
 
-      <div class="section-heading"><div><span class="eyebrow">EXPLORE THE LIBRARY</span><h2>Find your material</h2></div><button id="openUpload" class="button button-primary">＋ Share material</button></div>
+
+
+      <!-- STATISTICS -->
+      <div class="stats-row">
+
+        <div class="stat-card">
+
+          <span class="stat-icon">▤</span>
+
+          <div>
+            <strong id="totalCount">0</strong>
+            <small>Resources shared</small>
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <span class="stat-icon">⌕</span>
+
+          <div>
+            <strong>All branches</strong>
+            <small>One connected library</small>
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <span class="stat-icon">↟</span>
+
+          <div>
+            <strong>Peer powered</strong>
+            <small>Learn from each other</small>
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- RESOURCE HEADING -->
+      <div class="section-heading">
+
+        <div>
+          <span class="eyebrow">
+            EXPLORE THE LIBRARY
+          </span>
+
+          <h2>Find your material</h2>
+        </div>
+
+        <button
+          id="openUpload"
+          class="button button-primary"
+          type="button">
+          ＋ Share material
+        </button>
+
+      </div>
+
+
+
+      <!-- SEARCH AND FILTERS -->
       <section class="filter-panel">
-        <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search subjects, titles or keywords…"></div>
-        <select id="branchFilter"><option value="">All departments</option></select>
-        <select id="semesterFilter"><option value="">All semesters</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
-        <select id="typeFilter"><option value="">All material types</option><option>Notes</option><option>Record</option><option>Assignment</option><option>Question Paper</option><option>Lab Manual</option><option>Presentation</option><option>Project</option><option>Other</option></select>
+
+        <div class="search-wrap">
+
+          <span>⌕</span>
+
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search subjects, titles or keywords…">
+
+        </div>
+
+
+        <select id="branchFilter">
+          <option value="">All departments</option>
+        </select>
+
+
+        <select id="semesterFilter">
+
+          <option value="">All semesters</option>
+
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+
+        </select>
+
+
+        <select id="typeFilter">
+
+          <option value="">All material types</option>
+
+          <option>Notes</option>
+          <option>Record</option>
+          <option>Assignment</option>
+          <option>Question Paper</option>
+          <option>Lab Manual</option>
+          <option>Presentation</option>
+          <option>Project</option>
+          <option>Other</option>
+
+        </select>
+
       </section>
-      <div class="results-line"><span id="resultsLabel">Latest resources</span><span>Newest first</span></div>
-      <section id="materialsGrid" class="materials-grid"></section>
-      <div id="emptyState" class="empty-state hidden"><span>✧</span><h3>No materials found</h3><p>Try changing your filters, or be the first to share something.</p></div>
-      <footer class="app-footer"><span>ACADEMIXSHARE © 2026</span><span>Built on the spirit of sharing.</span></footer>
+
+
+
+      <!-- RESOURCE RESULTS -->
+      <div class="results-line">
+
+        <span id="resultsLabel">
+          Latest resources
+        </span>
+
+        <span>Newest first</span>
+
+      </div>
+
+
+      <section
+        id="materialsGrid"
+        class="materials-grid"
+        aria-live="polite">
+      </section>
+
+
+      <!-- EMPTY STATE -->
+      <div id="emptyState" class="empty-state hidden">
+
+        <span>✧</span>
+
+        <h3>No materials found</h3>
+
+        <p>
+          Try changing your filters, or be the first
+          to share something.
+        </p>
+
+      </div>
+
+
+
+      <!-- FOOTER -->
+      <footer class="app-footer">
+
+        <span>ACADEMIXSHARE © 2026</span>
+
+        <span>Built on the spirit of sharing.</span>
+
+      </footer>
+
     </section>
+
   </main>
 
-  <div id="uploadModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+
+
+  <!-- UPLOAD MODAL -->
+  <div
+    id="uploadModal"
+    class="modal hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="uploadTitle">
+
+
     <div class="modal-backdrop" data-close></div>
+
+
     <section class="modal-card">
-      <button class="modal-close" data-close aria-label="Close">×</button>
-      <span class="eyebrow">ADD TO THE COMMUNITY</span><h2 id="uploadTitle">Share a resource.</h2>
-      <p class="form-help">Add clear details so students can find the right material.</p>
+
+      <button
+        class="modal-close"
+        data-close
+        type="button"
+        aria-label="Close">
+        ×
+      </button>
+
+
+      <span class="eyebrow">
+        ADD TO THE COMMUNITY
+      </span>
+
+      <h2 id="uploadTitle">
+        Share a resource.
+      </h2>
+
+      <p class="form-help">
+        Add clear details so students can find the right material.
+      </p>
+
+
+
+      <!-- UPLOAD FORM -->
       <form id="uploadForm">
+
         <div class="form-grid">
-          <div class="field wide"><label>Material title *</label><input id="materialTitle" required maxlength="120" placeholder="e.g. Data Structures Unit 2 Notes"></div>
-          <div class="field"><label>Department / branch *</label><input id="materialBranch" list="branchOptions" required placeholder="Choose or type branch"><datalist id="branchOptions"></datalist></div>
-          <div class="field"><label>Semester *</label><select id="materialSemester" required><option value="">Select semester</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
-          <div class="field"><label>Group / section</label><input id="materialGroup" placeholder="e.g. CSE-A, AIML-B, All"></div>
-          <div class="field"><label>Subject name *</label><input id="materialSubject" required maxlength="100" placeholder="Enter subject name"></div>
-          <div class="field"><label>Material type *</label><select id="materialType" required><option value="">Select type</option><option>Notes</option><option>Record</option><option>Assignment</option><option>Question Paper</option><option>Lab Manual</option><option>Presentation</option><option>Project</option><option>Other</option></select></div>
-          <div class="field"><label>Academic year (optional)</label><input id="materialYear" placeholder="e.g. 2026–27"></div>
-          <div class="field wide"><label>Description (optional)</label><textarea id="materialDescription" rows="2" maxlength="500" placeholder="Topics covered, unit number, useful details…"></textarea></div>
-          <div class="field wide"><label>Attach file * <span class="field-hint">PDF, DOC, PPT, images, ZIP • max 25 MB</span></label><label class="file-drop" for="materialFile"><span>↑</span><b id="fileLabel">Choose a file or drag it here</b><small>Your file will be stored securely.</small><input id="materialFile" type="file" required accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.jpg,.jpeg,.png,.zip"></label></div>
+
+
+          <div class="field wide">
+
+            <label for="materialTitle">
+              Material title *
+            </label>
+
+            <input
+              id="materialTitle"
+              required
+              maxlength="120"
+              placeholder="e.g. Data Structures Unit 2 Notes">
+
+          </div>
+
+
+
+          <div class="field">
+
+            <label for="materialBranch">
+              Department / branch *
+            </label>
+
+            <input
+              id="materialBranch"
+              list="branchOptions"
+              required
+              maxlength="40"
+              placeholder="Choose or type branch">
+
+            <datalist id="branchOptions"></datalist>
+
+          </div>
+
+
+
+          <div class="field">
+
+            <label for="materialSemester">
+              Semester *
+            </label>
+
+            <select id="materialSemester" required>
+
+              <option value="">Select semester</option>
+
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+
+            </select>
+
+          </div>
+
+
+
+          <div class="field">
+
+            <label for="materialGroup">
+              Group / section
+            </label>
+
+            <input
+              id="materialGroup"
+              maxlength="60"
+              placeholder="e.g. CSE-A, AIML-B, All">
+
+          </div>
+
+
+
+          <div class="field">
+
+            <label for="materialSubject">
+              Subject name *
+            </label>
+
+            <input
+              id="materialSubject"
+              required
+              maxlength="100"
+              placeholder="Enter subject name">
+
+          </div>
+
+
+
+          <div class="field">
+
+            <label for="materialType">
+              Material type *
+            </label>
+
+            <select id="materialType" required>
+
+              <option value="">Select type</option>
+
+              <option>Notes</option>
+              <option>Record</option>
+              <option>Assignment</option>
+              <option>Question Paper</option>
+              <option>Lab Manual</option>
+              <option>Presentation</option>
+              <option>Project</option>
+              <option>Other</option>
+
+            </select>
+
+          </div>
+
+
+
+          <div class="field">
+
+            <label for="materialYear">
+              Academic year (optional)
+            </label>
+
+            <input
+              id="materialYear"
+              maxlength="20"
+              placeholder="e.g. 2026–27">
+
+          </div>
+
+
+
+          <div class="field wide">
+
+            <label for="materialDescription">
+              Description (optional)
+            </label>
+
+            <textarea
+              id="materialDescription"
+              rows="2"
+              maxlength="500"
+              placeholder="Topics covered, unit number, useful details…">
+            </textarea>
+
+          </div>
+
+
+
+          <!-- FILE INPUT -->
+          <div class="field wide">
+
+            <label>
+              Attach file *
+              <span class="field-hint">
+                PDF, DOC, PPT, images, ZIP • max 25 MB
+              </span>
+            </label>
+
+
+            <label class="file-drop" for="materialFile">
+
+              <span>↑</span>
+
+              <b id="fileLabel">
+                Choose a file
+              </b>
+
+              <small>
+                Your file will be stored in a private bucket.
+              </small>
+
+              <input
+                id="materialFile"
+                type="file"
+                required
+                accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.jpg,.jpeg,.png,.zip">
+
+            </label>
+
+          </div>
+
         </div>
-        <div id="uploadMessage" class="notice hidden"></div>
-        <button class="button button-primary full" type="submit">Upload to AcademixShare <span>→</span></button>
+
+
+        <div
+          id="uploadMessage"
+          class="notice hidden"
+          role="status">
+        </div>
+
+
+        <button
+          class="button button-primary full"
+          type="submit">
+          Upload to AcademixShare <span>→</span>
+        </button>
+
       </form>
+
     </section>
+
   </div>
-  <div id="toast" class="toast hidden"></div>
-  <script src="app.js"></script>
+
+
+
+  <!-- TOAST NOTIFICATION -->
+  <div
+    id="toast"
+    class="toast hidden"
+    role="status"
+    aria-live="polite">
+  </div>
+
+
 </body>
 </html>
